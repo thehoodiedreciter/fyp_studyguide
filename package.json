@@ -1,0 +1,21 @@
+{
+  "name": "buk-studyguide",
+  "version": "0.1.0",
+  "description": "A Web Application for Lecturer-Created Flashcards and Quizzes in the Faculty of Computing, Bayero University, Kano (final year project).",
+  "main": "server/app.js",
+  "private": true,
+  "scripts": {
+    "start": "node server/app.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.11.5"
+  }
+}

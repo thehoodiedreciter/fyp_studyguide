@@ -43,12 +43,12 @@ INSERT INTO courses (courseCode, title, department) VALUES
 -- ---------------------------------------------------------------------
 INSERT INTO users (fullName, role, loginId, passwordHash) VALUES
   ('Dr. Demo Lecturer (Sample)', 'lecturer', 'LEC-DEMO-001',
-   '__DEMO_LECTURER_HASH__');
+   '$2b$10$VgREw66MGqsogDQxOxyFuO7BM47Ah9LmGzlifqBlozo9/ulfJ/jRC');
 SET @lecturerId = LAST_INSERT_ID();
 
 INSERT INTO users (fullName, role, loginId, passwordHash) VALUES
   ('Demo Student (Sample)', 'student', 'CST/20/COM/00001',
-   '__DEMO_STUDENT_HASH__');
+   '$2b$10$ywWIsVv9mJL/GOVZkeJFY.RLz8JWDOLadEPx5JfHKg.cPNbfB6qKy');
 
 -- ---------------------------------------------------------------------
 -- SAMPLE DATA: CSC 201 (published deck and published quiz)

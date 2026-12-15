@@ -23,10 +23,23 @@ if (missing.length > 0) {
   );
 }
 
+// Warn (but keep running) if the example values were copied unchanged.
+const EXAMPLE_VALUES = {
+  JWT_SECRET: 'replace_with_a_long_random_string',
+  LECTURER_INVITE_CODE: 'replace_with_secret_invite_code'
+};
+for (const [name, exampleValue] of Object.entries(EXAMPLE_VALUES)) {
+  if (process.env[name] === exampleValue) {
+    console.warn(`WARNING: ${name} in .env still has the example value. Change it before real use.`);
+  }
+}
+
 const express = require('express');
 const pool = require('./db/pool');
 const authRoutes = require('./routes/auth');
+const courseRoutes = require('./routes/courses');
 const lecturerRoutes = require('./routes/lecturer');
+const studentRoutes = require('./routes/student');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
@@ -40,9 +53,11 @@ app.use(express.json({ limit: '100kb' }));
 // Serve the front-end files (HTML, CSS, JS) from public/.
 app.use(express.static(path.join(__dirname, '..', 'public')));
 
-// API routes.
-app.use('/api/auth', authRoutes);
-app.use('/api/lecturer', lecturerRoutes);
+// API routes. Role checks happen inside each router file.
+app.use('/api/auth', authRoutes);         // public: register, login (+ /me)
+app.use('/api/courses', courseRoutes);    // any logged-in user
+app.use('/api/lecturer', lecturerRoutes); // lecturers only
+app.use('/api/student', studentRoutes);   // students only
 
 // Unknown API routes -> 404, then the shared error handler.
 app.use('/api', notFound);
